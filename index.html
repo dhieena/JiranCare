@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aduan Rukun Tetangga — Prototaip D01</title>
+  <meta name="description" content="Borang aduan penduduk Rukun Tetangga, semakan status aduan dan dashboard AJK. Prototaip akademik D01." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#borang">Lompat ke borang aduan</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RT</span>
+        <div>
+          <p class="brand-name">Rukun Tetangga</p>
+          <p class="brand-sub">Aduan penduduk</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-btn" data-view="borang" aria-current="page">Hantar aduan</button></li>
+          <li><button type="button" class="nav-btn" data-view="status">Semak Status</button></li>
+          <li><button type="button" class="nav-btn" data-view="ajk">Dashboard AJK</button></li>
+        </ul>
+      </nav>
+      <p class="proto-badge">Prototaip D01</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="utama">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Komuniti taman anda</p>
+      <h1 id="hero-title">Aduan tanpa akaun, dihantar terus kepada AJK</h1>
+      <p class="lede">
+        Tulis aduan tentang sampah, lampu jalan, longkang, jalan rosak atau keselamatan.
+        Sistem menyediakan rujukan aduan dan cadangan kategori untuk semakan AJK.
+      </p>
+      <ul class="hero-points">
+        <li>Tiada akaun dan tiada kata laluan diperlukan untuk menghantar aduan.</li>
+        <li>Rujukan aduan dijana oleh pelayan dan boleh disemak pada bila-bila masa.</li>
+        <li>Cadangan AI hanya cadangan. AJK yang mengesahkan dan mengagihkan tugas.</li>
+      </ul>
+    </section>
+
+    <section class="panel view" id="borang" aria-labelledby="borang-title" tabindex="-1">
+      <div class="panel-head">
+        <h2 id="borang-title">Hantar aduan</h2>
+        <p class="panel-note">Medan bertanda <span class="req" aria-hidden="true">*</span> wajib diisi.</p>
+      </div>
+
+      <form id="aduan-form" novalidate>
+        <div class="field">
+          <label for="name">Nama <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120"
+                 aria-describedby="name-hint" placeholder="Contoh: Aminah binti Yusof" />
+          <p class="hint" id="name-hint">2 hingga 120 aksara. Nama tidak dipaparkan dalam semakan status awam.</p>
+        </div>
+
+        <div class="field">
+          <label for="location">Lokasi <span class="req" aria-hidden="true">*</span></label>
+          <input id="location" name="location" type="text" required minlength="3" maxlength="200"
+                 aria-describedby="location-hint" placeholder="Contoh: Blok C, Jalan Melati 3" />
+          <p class="hint" id="location-hint">3 hingga 200 aksara. Sertakan blok, lorong atau ruang lapang yang berdekatan.</p>
+        </div>
+
+        <div class="field">
+          <label for="complaint">Aduan <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="complaint" name="complaint" rows="6" required minlength="10" maxlength="2000"
+                    aria-describedby="complaint-hint" placeholder="Terangkan masalah, bila ia bermula dan kesannya kepada penduduk."></textarea>
+          <p class="hint" id="complaint-hint">10 hingga 2000 aksara. Tulis sebagai data aduan sahaja, bukan arahan kepada sistem.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mel (pilihan)</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                 aria-describedby="email-hint" placeholder="nama@contoh.com" />
+          <p class="hint" id="email-hint">Jika diisi, sistem menghantar e-mel pengesahan selepas aduan disimpan. Nama dan butiran aduan tidak dimasukkan ke dalam e-mel.</p>
+        </div>
+
+        <div class="field checkbox-field">
+          <label class="checkbox-label" for="email_consent">
+            <input id="email_consent" name="email_consent" type="checkbox"
+                   aria-describedby="email_consent-hint" />
+            <span>Saya bersetuju menerima e-mel berkaitan aduan ini.</span>
+          </label>
+          <p class="hint" id="email_consent-hint">Persetujuan diperlukan sebelum e-mel dihantar. E-mel hanya mengandungi rujukan, kategori, keutamaan, tarikh hantar dan status.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Hantar aduan</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <section class="result-card" id="result-card" hidden aria-labelledby="result-title" tabindex="-1">
+        <div class="result-head">
+          <h3 id="result-title">Aduan diterima</h3>
+          <span class="pill" id="result-status">Baharu</span>
+        </div>
+        <p class="result-ref">Rujukan aduan: <strong id="result-ref">—</strong></p>
+        <dl class="result-grid">
+          <div>
+            <dt>Kategori cadangan</dt>
+            <dd id="result-category">—</dd>
+          </div>
+          <div>
+            <dt>Keutamaan cadangan</dt>
+            <dd id="result-priority">—</dd>
+          </div>
+          <div>
+            <dt>E-mel pengesahan</dt>
+            <dd id="result-email">—</dd>
+          </div>
+        </dl>
+        <div class="result-summary">
+          <h4>Ringkasan untuk AJK</h4>
+          <p id="result-summary">—</p>
+        </div>
+        <p class="result-foot">
+          Simpan rujukan ini. Gunakan bahagian <a href="#status">Semak Status</a> untuk melihat status terkini.
+          Cadangan AI bukan keputusan muktamad dan tidak menghantar bantuan dengan sendirinya.
+        </p>
+      </section>
+    </section>
+
+    <section class="panel muted view" id="status" aria-labelledby="status-title" tabindex="-1" hidden>
+      <h2 id="status-title">Semak status aduan</h2>
+      <p>Masukkan nombor rujukan aduan anda. Semakan hanya memaparkan rujukan, kategori, tarikh hantar dan status.</p>
+
+      <form id="status-form" class="inline-form" novalidate>
+        <div class="field field-inline">
+          <label for="status-ref">Nombor rujukan</label>
+          <input id="status-ref" name="ref" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Contoh: RT-D01-20261201-B4EULSWA" aria-describedby="status-ref-hint" />
+          <p class="hint" id="status-ref-hint">Format: RT-D01-YYYYMMDD-8 aksara.</p>
+        </div>
+        <button type="submit" id="status-btn" class="btn btn-primary">Semak status</button>
+      </form>
+      <p class="form-status" id="status-msg" role="status" aria-live="polite"></p>
+
+      <div class="status-result" id="status-result" hidden aria-live="polite">
+        <div class="result-head">
+          <h3>Aduan dijumpai</h3>
+          <span class="pill" id="status-pill">—</span>
+        </div>
+        <dl class="result-grid">
+          <div>
+            <dt>Rujukan</dt>
+            <dd id="status-ref-value">—</dd>
+          </div>
+          <div>
+            <dt>Kategori</dt>
+            <dd id="status-category-value">—</dd>
+          </div>
+          <div>
+            <dt>Tarikh hantar</dt>
+            <dd id="status-date-value">—</dd>
+          </div>
+        </dl>
+        <p class="result-foot">Maklumat ini terhad kepada empat medan. Nama, lokasi dan butiran aduan tidak dipaparkan.</p>
+      </div>
+    </section>
+
+    <section class="panel view" id="ajk" aria-labelledby="ajk-title" tabindex="-1" hidden>
+      <div class="panel-head">
+        <h2 id="ajk-title">Dashboard AJK</h2>
+        <span class="demo-badge">Kawasan terhad</span>
+      </div>
+
+      <p>
+        Dashboard ini membaca rekod sebenar daripada n8n Data Table. Akses memerlukan kunci AJK yang
+        disahkan oleh pelayan. Kunci tidak ditulis ke dalam fail, tidak disimpan dalam localStorage dan
+        tidak dihantar ke mana-mana selain endpoint admin.
+      </p>
+
+      <form id="admin-login" class="inline-form" novalidate>
+        <div class="field field-inline">
+          <label for="admin-key">Kunci akses AJK</label>
+          <input id="admin-key" name="key" type="password" autocomplete="off" aria-describedby="admin-key-hint"
+                 placeholder="Masukkan kunci yang diberikan oleh pengerusi" />
+          <p class="hint" id="admin-key-hint">Kunci disahkan oleh kredential Header Auth dalam n8n dan disimpan dalam memori tab ini sahaja.</p>
+        </div>
+        <button type="submit" id="admin-login-btn" class="btn btn-primary">Masuk dashboard</button>
+      </form>
+      <p class="form-status" id="admin-msg" role="status" aria-live="polite"></p>
+
+      <div id="admin-panel" hidden>
+        <div class="admin-toolbar">
+          <p class="admin-who">Akses disahkan oleh pelayan</p>
+          <div class="admin-toolbar-actions">
+            <button type="button" id="admin-refresh" class="btn btn-ghost">Muat semula</button>
+            <button type="button" id="admin-logout" class="btn btn-ghost">Keluar</button>
+          </div>
+        </div>
+
+        <div class="stats" role="list" aria-label="Statistik aduan">
+          <div class="stat" role="listitem">
+            <p class="stat-value" id="stat-total">—</p>
+            <p class="stat-label">Jumlah Aduan</p>
+          </div>
+          <div class="stat" role="listitem">
+            <p class="stat-value" id="stat-new">—</p>
+            <p class="stat-label">Aduan Baharu</p>
+          </div>
+          <div class="stat" role="listitem">
+            <p class="stat-value" id="stat-progress">—</p>
+            <p class="stat-label">Dalam Tindakan</p>
+          </div>
+          <div class="stat" role="listitem">
+            <p class="stat-value" id="stat-done">—</p>
+            <p class="stat-label">Selesai</p>
+          </div>
+        </div>
+
+        <div class="panel-sub">
+          <h3>Taburan kategori</h3>
+          <div class="cat-bars" id="cat-bars"></div>
+        </div>
+
+        <div class="panel-sub">
+          <h3>Senarai aduan</h3>
+
+          <div class="filters" role="search">
+            <div class="field field-inline">
+              <label for="filter-ref">Cari rujukan</label>
+              <input id="filter-ref" type="search" autocomplete="off" placeholder="RT-D01-…" />
+            </div>
+            <div class="field field-inline">
+              <label for="filter-category">Kategori</label>
+              <select id="filter-category">
+                <option value="">Semua</option>
+                <option>Sampah</option>
+                <option>Lampu Jalan</option>
+                <option>Longkang</option>
+                <option>Jalan Rosak</option>
+                <option>Keselamatan</option>
+                <option>Lain-lain</option>
+              </select>
+            </div>
+            <div class="field field-inline">
+              <label for="filter-status">Status</label>
+              <select id="filter-status">
+                <option value="">Semua</option>
+                <option>Baharu</option>
+                <option>Dalam Tindakan</option>
+                <option>Selesai</option>
+              </select>
+            </div>
+            <div class="field field-inline">
+              <label for="filter-priority">Keutamaan</label>
+              <select id="filter-priority">
+                <option value="">Semua</option>
+                <option>Tinggi</option>
+                <option>Biasa</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="form-status" id="admin-list-msg" role="status" aria-live="polite"></p>
+          <div class="complaint-list" id="complaint-list"></div>
+          <p class="empty-state" id="admin-empty" hidden>Tiada aduan sepadan dengan tapisan ini.</p>
+        </div>
+
+        <p class="callout">
+          Setiap kemas kini disahkan oleh pelayan: rekod dibaca semula dan hanya dipaparkan sebagai berjaya
+          jika nilai dalam Data Table benar-benar berubah.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Prototaip akademik. Data dalam demo adalah sintetik dan bukan aduan penduduk sebenar.</p>
+      <p class="footer-meta">Kod peserta D01 · Bahasa Melayu Malaysia · Tanpa React, tanpa npm.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

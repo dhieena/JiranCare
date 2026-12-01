@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Keputusan Ujian D01</title>
+<style>
+  body { margin:0; padding:28px; background:#FFF9EF; color:#2F2D29; font-family:"Segoe UI",Arial,sans-serif; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.meta { margin:0 0 18px; color:#5D5A52; font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; }
+  th { background:#F8DCE5; text-align:left; padding:10px 12px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  td { padding:10px 12px; border-top:1px solid #E3D9C8; font-size:13px; vertical-align:top; }
+  tr:nth-child(even) td { background:#FFFDF8; }
+  .pass { color:#3f6b31; font-weight:700; }
+  .sim { color:#8a5a12; font-weight:700; }
+  .warn { color:#8c2f3c; font-weight:700; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:999px; background:#B8C9A3; color:#1F2C17; }
+</style>
+</head>
+<body>
+<h1>Keputusan Ujian Sistem Aduan Rukun Tetangga D01</h1>
+<p class="meta">Dijana daripada execution n8n dan respons HTTP sebenar · 1 Disember 2026 · Tiada data penduduk sebenar</p>
+<table>
+<thead><tr><th>#</th><th>Ujian</th><th>Kaedah</th><th>Bukti</th><th>Keputusan</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Hantar aduan sah tanpa e-mel</td><td>n8n test_workflow + pinData</td><td>Execution 23034 · rekod WP18HRXR · status Baharu</td><td class="pass">PASS</td></tr>
+<tr><td>2</td><td>Medan wajib tiada</td><td>Validate Input</td><td>400 · mesej medan</td><td class="pass">PASS</td></tr>
+<tr><td>3</td><td>Format e-mel tidak sah</td><td>n8n test_workflow</td><td>Execution 23009 · 400 + "format e-mel tidak sah"</td><td class="pass">PASS</td></tr>
+<tr><td>4</td><td>E-mel dengan persetujuan</td><td>n8n test_workflow</td><td>Execution 23080 · rekod JQPDFPNR · Diterima SMTP</td><td class="pass">PASS</td></tr>
+<tr><td>5</td><td>Tanpa e-mel</td><td>n8n test_workflow</td><td>Execution 23034 · email_delivery_status = Tidak Berkenaan</td><td class="pass">PASS</td></tr>
+<tr><td>6</td><td>E-mel tanpa persetujuan</td><td>n8n test_workflow</td><td>Execution 23010 · 400 + "persetujuan e-mel diperlukan"</td><td class="pass">PASS</td></tr>
+<tr><td>7</td><td>E-mel pengesahan berjaya</td><td>SMTP sebenar</td><td>Execution 23080 · accepted: nirdhieena@gmail.com · 250 OK</td><td class="pass">PASS</td></tr>
+<tr><td>8</td><td>Kegagalan e-mel</td><td>Output nod dipin (simulasi)</td><td>Execution 23079 · rekod RS1KNXQK · Gagal · aduan kekal</td><td class="sim">SIMULATED</td></tr>
+<tr><td>9</td><td>Pendua dihalang</td><td>n8n test_workflow</td><td>Execution 23082 · duplicate true · tiada baris baharu</td><td class="pass">PASS</td></tr>
+<tr><td>10</td><td>Semak status sah</td><td>HTTP POST</td><td>200 · 4 medan sahaja (JQPDFPNR)</td><td class="pass">PASS</td></tr>
+<tr><td>11</td><td>Format rujukan salah</td><td>HTTP POST</td><td>400 · format tidak sah</td><td class="pass">PASS</td></tr>
+<tr><td>12</td><td>Rujukan tidak wujud</td><td>HTTP POST</td><td>404 · tidak ditemui</td><td class="pass">PASS</td></tr>
+<tr><td>13</td><td>Admin tanpa kunci</td><td>HTTP GET</td><td>403 Authorization data is wrong</td><td class="pass">PASS</td></tr>
+<tr><td>14</td><td>Admin kunci salah</td><td>HTTP GET</td><td>403 Authorization data is wrong</td><td class="pass">PASS</td></tr>
+<tr><td>15</td><td>Admin dengan kunci sah</td><td>Manual (pemilik)</td><td>Perlu kunci peribadi</td><td class="warn">MANUAL</td></tr>
+<tr><td>16</td><td>Statistik dashboard</td><td>Manual</td><td>Bergantung pada #15</td><td class="warn">MANUAL</td></tr>
+<tr><td>17</td><td>Carian dan tapisan</td><td>Manual</td><td>Logik JS, data perlu sesi admin</td><td class="warn">MANUAL</td></tr>
+<tr><td>18</td><td>Tugasan PIC</td><td>n8n test_workflow (logik)</td><td>Execution 23087 · pic AJK Infrastruktur</td><td class="sim">SIMULATED</td></tr>
+<tr><td>19</td><td>Kemas kini status</td><td>n8n test_workflow (logik)</td><td>Execution 23087 · Baharu → Selesai</td><td class="sim">SIMULATED</td></tr>
+<tr><td>20</td><td>E-mel penyelesaian</td><td>SMTP sebenar</td><td>Execution 23087 · accepted · 250 OK</td><td class="pass">PASS</td></tr>
+<tr><td>21</td><td>Ulangan notifikasi selesai</td><td>n8n test_workflow</td><td>Execution 23089 · cawangan e-mel dilangkau</td><td class="pass">PASS</td></tr>
+<tr><td>22</td><td>Kegigihan Data Table</td><td>Bacaan Data Table</td><td>18 rekod · tiada rekod dipadam</td><td class="pass">PASS</td></tr>
+<tr><td>23</td><td>CORS dan preflight</td><td>HTTP OPTIONS</td><td>204 · Access-Control-Allow-Headers: x-ajk-key</td><td class="pass">PASS</td></tr>
+<tr><td>24</td><td>Susun atur mudah alih</td><td>Pelayar 390×844</td><td>Screenshot 12-mobile-responsive.png</td><td class="pass">PASS</td></tr>
+<tr><td>25</td><td>Regresi fungsi lama</td><td>n8n test_workflow</td><td>Borang, AI pin, rujukan, simpan — semua lulus</td><td class="pass">PASS</td></tr>
+</tbody>
+</table>
+<p class="meta" style="margin-top:14px"><span class="tag">PASS</span> diuji secara langsung &nbsp; <span class="tag" style="background:#F3E3C3;color:#8a5a12">SIMULATED</span> logik diuji dengan data dipin &nbsp; <span class="tag" style="background:#F6D9DE;color:#8c2f3c">MANUAL</span> memerlukan kunci pemilik</p>
+</body>
+</html>

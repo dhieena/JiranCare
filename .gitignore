@@ -1,0 +1,15 @@
+# Salinan sandaran tempatan - tidak dimasukkan ke repo
+_backup_*/
+_new_*.html
+_new_*.js
+_new_*.css
+_new_*.md
+
+# Alat editor dan sistem
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Fail sementara
+*.log
+*.tmp
