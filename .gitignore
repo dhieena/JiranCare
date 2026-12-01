@@ -13,3 +13,10 @@ Thumbs.db
 # Fail sementara
 *.log
 *.tmp
+
+# Rahsia - jangan sekali-kali commit
+.env
+.env.*
+*.pem
+*.key
+secrets.*
